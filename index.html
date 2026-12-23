@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>トナカイのクリスマススネーク 🦌</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --red: #d94350;
+  --dark-red: #a92f3d;
+  --green: #55a96d;
+  --dark-green: #347c50;
+  --cream: #fff4df;
+  --gold: #f0bd55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', 'Yu Gothic', 'Meiryo', sans-serif;
+  color: #5b4534;
+  background:
+    radial-gradient(ellipse at 50% 0%, #fff0c9 0%, transparent 58%),
+    linear-gradient(160deg, #f6d9ad, #f3cda9 58%, #e8d6a9);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snow span {
+  position: absolute;
+  top: -30px;
+  color: #fffdf4;
+  opacity: .95;
+  text-shadow: 0 1px 4px #b58c54;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(94%, 540px);
+  margin: auto;
+  padding: 24px 0 35px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header .mini {
+  color: #b86b36;
+  font-size: 12px;
+  letter-spacing: 5px;
+  font-weight: 900;
+}
+
+h1 {
+  font-size: clamp(27px, 7vw, 39px);
+  color: #b93645;
+  margin: 8px 0 4px;
+  text-shadow: 0 2px 0 #fff2d9, 0 4px 10px #8c573533;
+}
+
+.subtitle {
+  color: #805c43;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  background: #fff8e9;
+  color: #39734e;
+  padding: 11px 5px;
+  border-radius: 14px;
+  text-align: center;
+  border: 2px solid #efc46d;
+  box-shadow: 0 4px 0 #d7aa68;
+}
+
+.stat small {
+  display: block;
+  font-size: 11px;
+  color: #9a6840;
+  font-weight: 800;
+}
+
+.stat strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 2px;
+  color: #c63849;
+}
+
+.game-frame {
+  position: relative;
+  padding: 10px;
+  background: #f4cb79;
+  border: 3px solid #dfa64e;
+  border-radius: 19px;
+  box-shadow: 0 8px 0 #bd8950, 0 12px 25px #754b2633;
+}
+
+.game-inner {
+  position: relative;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #70b77b;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #543c2d99;
+  padding: 18px;
+  z-index: 5;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.modal {
+  width: 100%;
+  max-width: 330px;
+  background: #fff8e9;
+  color: #39734e;
+  padding: 25px 20px;
+  border-radius: 20px;
+  border: 3px solid #efc46d;
+  text-align: center;
+  box-shadow: 0 8px 25px #0005;
+}
+
+.modal .big {
+  font-size: 55px;
+}
+
+.modal h2 {
+  color: #c63849;
+  font-size: 25px;
+  margin: 7px 0;
+}
+
+.modal p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.modal-score {
+  color: #c63849;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  font-weight: 900;
+  transition: .15s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.main-btn {
+  background: #d94350;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 25px;
+  width: 100%;
+  font-size: 16px;
+  margin-top: 12px;
+  box-shadow: 0 4px 0 #a92f3d;
+}
+
+.main-btn:hover {
+  background: #ec6870;
+}
+
+.controls-info {
+  text-align: center;
+  color: #805c43;
+  font-size: 12px;
+  margin: 15px 0;
+  line-height: 1.8;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 11px;
+  border-radius: 12px;
+  color: white;
+  background: #55a96d;
+  box-shadow: 0 4px 0 #347c50;
+  font-size: 14px;
+}
+
+.action-btn.pause {
+  background: #e3a83f;
+  box-shadow: 0 4px 0 #ad7429;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  grid-template-rows: repeat(2, 48px);
+  justify-content: center;
+  gap: 7px;
+  margin: 15px auto 23px;
+}
+
+.dpad button {
+  border-radius: 12px;
+  background: #fff0d5;
+  color: #c63849;
+  font-size: 22px;
+  box-shadow: 0 4px 0 #d0a85f;
+  touch-action: manipulation;
+}
+
+.dpad button:nth-child(1) { grid-column: 2; grid-row: 1; }
+.dpad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.dpad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.dpad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+
+.dpad button:active {
+  background: #ffe6ad;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  background: #fff0d5;
+  border-radius: 15px;
+  padding: 13px;
+  color: #39734e;
+  font-size: 12px;
+}
+
+.legend div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend b {
+  font-size: 19px;
+}
+
+.footer {
+  text-align: center;
+  color: #9b6840;
+  font-size: 11px;
+  margin-top: 23px;
+  letter-spacing: 1px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<main class="page">
+
+  <header class="header">
+    <div class="mini">MERRY CHRISTMAS</div>
+    <h1>🦌 Reindeer Snake 🦌</h1>
+    <div class="subtitle">トナカイと一緒に、クリスマスのプレゼントを集めよう！</div>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <small>🎁 スコア</small>
+      <strong id="score">0</strong>
+    </div>
+    <div class="stat">
+      <small>🏆 ベスト</small>
+      <strong id="best">0</strong>
+    </div>
+    <div class="stat">
+      <small>🦌 レベル</small>
+      <strong id="level">1</strong>
+    </div>
+  </section>
+
+  <div class="game-frame">
+    <div class="game-inner">
+
+      <canvas id="game" width="400" height="400"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="modal">
+          <div class="big">🦌🎄</div>
+          <h2 id="modal-title">クリスマスアドベンチャー開始！</h2>
+          <p id="modal-desc">
+            トナカイの冒険が始まるよ！<br>
+            プレゼントやキャンディ、星を集めよう！<br>
+            自分の体やクリスマスツリーにぶつからないように気をつけて！
+          </p>
+          <button class="main-btn" id="start-btn">🎁 ゲームスタート</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="controls-info">
+    ⌨️ PC：矢印キー / WASD で操作<br>
+    📱 スマホ：下の方向ボタンで操作
+  </div>
+
+  <div class="action-row">
+    <button class="action-btn pause" id="pause-btn">⏸ 一時停止</button>
+    <button class="action-btn" id="restart-btn">🔄 リスタート</button>
+  </div>
+
+  <div class="dpad">
+    <button data-dir="up">▲</button>
+    <button data-dir="left">◀</button>
+    <button data-dir="down">▼</button>
+    <button data-dir="right">▶</button>
+  </div>
+
+  <section class="legend">
+    <div><b>🎁</b> プレゼント：+10点</div>
+    <div><b>🍬</b> キャンディケイン：+20点</div>
+    <div><b>⭐</b> 星：+30点</div>
+    <div><b>🔔</b> ベル：+25点</div>
+    <div><b>❄️</b> 雪の結晶：一時的にスピードダウン</div>
+    <div><b>🎄</b> クリスマスツリー：ぶつかるとゲームオーバー</div>
+    <div><b>🦌</b> トナカイ：プレイヤー</div>
+  </section>
+
+  <footer class="footer">
+    ✦ WISH YOU A MAGICAL CHRISTMAS ✦
+  </footer>
+
+</main>
+
+<script>
+
+// ==============================
+// 1. 基本設定
+// ==============================
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const SIZE = 20;
+const CELL = canvas.width / SIZE;
+
+let snake = [];
+let food = null;
+let obstacles = [];
+
+let direction = "right";
+let nextDirection = "right";
+
+let score = 0;
+let best = Number(localStorage.getItem("christmasSnakeBest")) || 0;
+let level = 1;
+
+let running = false;
+let gameStarted = false;
+let paused = false;
+
+let timer = null;
+let lastTime = 0;
+
+let slowUntil = 0;
+let bonusFood = null;
+let bonusTimeout = null;
+
+const scoreEl = document.getElementById("score");
+const bestEl = document.getElementById("best");
+const levelEl = document.getElementById("level");
+
+const overlay = document.getElementById("overlay");
+const modalTitle = document.getElementById("modal-title");
+const modalDesc = document.getElementById("modal-desc");
+const startBtn = document.getElementById("start-btn");
+
+bestEl.textContent = best;
+
+
+// ==============================
+// 2. クリスマスの雪
+// ==============================
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 35; i++) {
+  const flake = document.createElement("span");
+  flake.textContent = ["❄", "✦", "·"][i % 3];
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (8 + Math.random() * 13) + "px";
+  flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+  flake.style.animationDelay = (-Math.random() * 15) + "s";
+  snow.appendChild(flake);
+}
+
+
+// ==============================
+// 3. ゲームの初期化
+// ==============================
+
+function initGame() {
+
+  clearTimeout(bonusTimeout);
+
+  snake = [
+    {x: 5, y: 10},
+    {x: 4, y: 10},
+    {x: 3, y: 10},
+    {x: 2, y: 10}
+  ];
+
+  direction = "right";
+  nextDirection = "right";
+
+  score = 0;
+  level = 1;
+
+  slowUntil = 0;
+  bonusFood = null;
+
+  obstacles = [
+    {x: 9, y: 5},
+    {x: 15, y: 5},
+    {x: 9, y: 15},
+    {x: 15, y: 15}
+  ];
+
+  updateStats();
+  createFood();
+
+  running = true;
+  gameStarted = true;
+  paused = false;
+
+  overlay.classList.add("hidden");
+  document.getElementById("pause-btn").textContent = "⏸ 一時停止";
+
+  lastTime = 0;
+
+  cancelAnimationFrame(timer);
+  timer = requestAnimationFrame(gameLoop);
+}
+
+
+// ==============================
+// 4. 食べ物の生成
+// ==============================
+
+function randomPosition() {
+
+  let pos;
+  let safe = false;
+
+  while (!safe) {
+
+    pos = {
+      x: Math.floor(Math.random() * SIZE),
+      y: Math.floor(Math.random() * SIZE)
+    };
+
+    safe =
+      !snake.some(s => s.x === pos.x && s.y === pos.y) &&
+      !obstacles.some(o => o.x === pos.x && o.y === pos.y) &&
+      !(food && food.x === pos.x && food.y === pos.y) &&
+      !(bonusFood && bonusFood.x === pos.x && bonusFood.y === pos.y);
+  }
+
+  return pos;
+}
+
+function createFood() {
+  food = {
+    ...randomPosition(),
+    icon: "🎁"
+  };
+}
+
+
+// スコアが増えるほど障害物も増加
+// 50点ごとに1個追加、最大14個
+function updateObstacleDifficulty() {
+  const targetCount = Math.min(14, 4 + Math.floor(score / 50));
+
+  while (obstacles.length < targetCount) {
+    obstacles.push(randomPosition());
+  }
+}
+
+
+// ==============================
+// 5. ボーナスアイテム
+// ==============================
+
+function createBonusFood() {
+
+  clearTimeout(bonusTimeout);
+
+  const types = [
+    {icon: "🍬", points: 20, type: "candy"},
+    {icon: "⭐", points: 30, type: "star"},
+    {icon: "🔔", points: 25, type: "bell"},
+    {icon: "❄️", points: 10, type: "snow"}
+  ];
+
+  const item = types[Math.floor(Math.random() * types.length)];
+
+  bonusFood = {
+    ...randomPosition(),
+    ...item
+  };
+
+  // ボーナスアイテムは約7秒間表示
+  bonusTimeout = setTimeout(() => {
+    bonusFood = null;
+  }, 7000);
+}
+
+
+// ==============================
+// 6. 操作
+// ==============================
+
+function changeDirection(dir) {
+
+  if (!running || paused) return;
+
+  const opposites = {
+    up: "down",
+    down: "up",
+    left: "right",
+    right: "left"
+  };
+
+  if (opposites[dir] === direction) return;
+
+  nextDirection = dir;
+}
+
+document.addEventListener("keydown", e => {
+
+  const keys = {
+    ArrowUp: "up",
+    ArrowDown: "down",
+    ArrowLeft: "left",
+    ArrowRight: "right",
+    w: "up",
+    s: "down",
+    a: "left",
+    d: "right"
+  };
+
+  const dir = keys[e.key];
+
+  if (dir) {
+    e.preventDefault();
+    changeDirection(dir);
+  }
+
+  if (e.key === " " && gameStarted) {
+    e.preventDefault();
+    togglePause();
+  }
+});
+
+document.querySelectorAll(".dpad button").forEach(btn => {
+
+  btn.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    changeDirection(btn.dataset.dir);
+  });
+
+});
+
+
+// スマートフォンのスワイプ操作
+let touchStartX = 0;
+let touchStartY = 0;
+
+canvas.addEventListener("touchstart", e => {
+
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+
+}, {passive: true});
+
+canvas.addEventListener("touchend", e => {
+
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 15) return;
+
+  if (Math.abs(dx) > Math.abs(dy)) {
+    changeDirection(dx > 0 ? "right" : "left");
+  } else {
+    changeDirection(dy > 0 ? "down" : "up");
+  }
+
+}, {passive: true});
+
+
+// ==============================
+// 7. ゲームループ
+// ==============================
+
+function gameLoop(timestamp) {
+
+  if (!running || paused) return;
+
+  if (!lastTime) lastTime = timestamp;
+
+  const interval = Date.now() < slowUntil
+    ? 190
+    : Math.max(75, 155 - (level - 1) * 8);
+
+  if (timestamp - lastTime >= interval) {
+
+    updateGame();
+    lastTime = timestamp;
+  }
+
+  drawGame();
+
+  if (running && !paused) {
+    timer = requestAnimationFrame(gameLoop);
+  }
+}
+
+
+// ==============================
+// 8. ゲームの更新
+// ==============================
+
+function updateGame() {
+
+  direction = nextDirection;
+
+  const head = {...snake[0]};
+
+  if (direction === "up") head.y--;
+  if (direction === "down") head.y++;
+  if (direction === "left") head.x--;
+  if (direction === "right") head.x++;
+
+  // 壁にぶつかった場合
+  if (
+    head.x < 0 ||
+    head.x >= SIZE ||
+    head.y < 0 ||
+    head.y >= SIZE
+  ) {
+    endGame();
+    return;
+  }
+
+  const eating = food &&
+    head.x === food.x &&
+    head.y === food.y;
+
+  const eatingBonus = bonusFood &&
+    head.x === bonusFood.x &&
+    head.y === bonusFood.y;
+
+  // 自分の体にぶつかった場合
+  const bodyToCheck = eating
+    ? snake
+    : snake.slice(0, -1);
+
+  if (bodyToCheck.some(s => s.x === head.x && s.y === head.y)) {
+    endGame();
+    return;
+  }
+
+  // 障害物にぶつかった場合
+  if (obstacles.some(o => o.x === head.x && o.y === head.y)) {
+    endGame();
+    return;
+  }
+
+  snake.unshift(head);
+
+  // 通常のプレゼント
+  if (eating) {
+
+    score += 10;
+    createFood();
+
+    // 50点ごとにレベルアップ
+    const newLevel = Math.floor(score / 50) + 1;
+
+    if (newLevel > level) {
+      level = newLevel;
+      showMessage("🎉 レベルアップ！");
+    }
+
+    // 通常アイテムを食べると30%の確率でボーナス出現
+    if (!bonusFood && Math.random() < 0.3) {
+      createBonusFood();
+    }
+
+  } else if (eatingBonus) {
+
+    score += bonusFood.points;
+
+    if (bonusFood.type === "snow") {
+      slowUntil = Date.now() + 5000;
+    }
+
+    bonusFood = null;
+    clearTimeout(bonusTimeout);
+
+  } else {
+
+    snake.pop();
+  }
+
+  // スコアに応じて障害物を追加
+  updateObstacleDifficulty();
+
+  // ベストスコア更新
+  if (score > best) {
+    best = score;
+    localStorage.setItem("christmasSnakeBest", best);
+  }
+
+  updateStats();
+}
+
+
+// ==============================
+// 9. 画面の描画
+// ==============================
+
+function drawGame() {
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // 冬の背景
+  ctx.fillStyle = "#68ad72";
+  ctx.fillRect(0, 0, 400, 400);
+
+  // チェッカーボード
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) {
+
+      if ((x + y) % 2 === 0) {
+        ctx.fillStyle = "#79c482";
+      } else {
+        ctx.fillStyle = "#68ad72";
+      }
+
+      ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
+    }
+  }
+
+  // 雪の小さな飾り
+  ctx.fillStyle = "#fff9e899";
+
+  for (let i = 0; i < 35; i++) {
+    const x = (i * 73 + 17) % 400;
+    const y = (i * 97 + 31) % 400;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 障害物
+  obstacles.forEach(o => {
+    drawEmoji("🎄", o.x, o.y, 19);
+  });
+
+  // 通常アイテム
+  if (food) {
+    drawEmoji(food.icon, food.x, food.y, 20);
+  }
+
+  // ボーナスアイテム
+  if (bonusFood) {
+    drawEmoji(bonusFood.icon, bonusFood.x, bonusFood.y, 21);
+  }
+
+  // トナカイの体
+  snake.forEach((part, i) => {
+
+    const px = part.x * CELL;
+    const py = part.y * CELL;
+
+    if (i === 0) {
+
+      // トナカイの頭
+      drawEmoji("🦌", part.x, part.y, 22);
+
+    } else {
+
+      // 赤と緑の体を交互に表示
+      ctx.fillStyle = i % 2 === 0 ? "#c94350" : "#3f925d";
+
+      ctx.beginPath();
+      ctx.roundRect(
+        px + 2,
+        py + 2,
+        CELL - 4,
+        CELL - 4,
+        6
+      );
+
+      ctx.fill();
+
+      // クリスマスの飾り
+      ctx.fillStyle = "#ffd36b";
+      ctx.beginPath();
+      ctx.arc(px + CELL / 2, py + CELL / 2, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+
+  // スローモード表示
+  if (Date.now() < slowUntil) {
+    ctx.fillStyle = "#f0d28a";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText("❄️ スローモード！", 10, 19);
+  }
+}
+
+function drawEmoji(icon, x, y, size) {
+  const cx = x * CELL + CELL / 2;
+  const cy = y * CELL + CELL / 2;
+
+  // アイテムごとに見やすい背景色を設定
+  const colors = {
+    "🎁": { bg: "#f4c45e", border: "#fff0bd" },
+    "🍬": { bg: "#f7d6d2", border: "#ffffff" },
+    "⭐": { bg: "#f5c64f", border: "#fff2b5" },
+    "🔔": { bg: "#f2bd45", border: "#fff0a6" },
+    "❄️": { bg: "#b9e8f4", border: "#ffffff" },
+    "🎄": { bg: "#e8c46b", border: "#fff0b5" }
+  };
+
+  const palette = colors[icon] || { bg: "#f4d27c", border: "#fff1c4" };
+  const badgeSize = 17.5;
+
+  ctx.save();
+  ctx.globalAlpha = 1;
+  ctx.shadowColor = "#000000a8";
+  ctx.shadowBlur = 5;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = palette.bg;
+  ctx.beginPath();
+  ctx.arc(cx, cy, badgeSize / 2, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.shadowColor = "transparent";
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = palette.border;
+  ctx.stroke();
+
+  // アイテムを大きく、はっきり表示
+  ctx.font = `${Math.max(16, size + 1)}px sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.shadowColor = "#00000080";
+  ctx.shadowBlur = 2;
+  ctx.fillText(icon, cx, cy + 0.5);
+  ctx.restore();
+}
+
+
+// ==============================
+// 10. スコア更新
+// ==============================
+
+function updateStats() {
+
+  scoreEl.textContent = score;
+  bestEl.textContent = best;
+  levelEl.textContent = level;
+}
+
+
+// ==============================
+// 11. ゲームオーバー
+// ==============================
+
+function endGame() {
+
+  running = false;
+  cancelAnimationFrame(timer);
+  clearTimeout(bonusTimeout);
+
+  modalTitle.textContent = "🎄 ゲームオーバー！";
+
+  modalDesc.innerHTML =
+    "トナカイさん、お疲れさま！<br>" +
+    "たくさんのクリスマスアイテムを集めたね！<br>" +
+    "今回のスコア<br>" +
+    '<div class="modal-score">' + score + '</div>' +
+    "🏆 ベストスコア：" + best;
+
+  document.querySelector(".modal .big").textContent = "🦌🎁";
+  startBtn.textContent = "🎄 もう一度プレイ";
+
+  overlay.classList.remove("hidden");
+}
+
+
+// ==============================
+// 12. 一時停止機能
+// ==============================
+
+function togglePause() {
+
+  if (!gameStarted || !running && !paused) return;
+
+  paused = !paused;
+
+  const btn = document.getElementById("pause-btn");
+
+  if (paused) {
+
+    btn.textContent = "▶ 再開";
+    modalTitle.textContent = "⏸ ゲーム一時停止中";
+    modalDesc.innerHTML = "少し休憩しよう！<br>準備ができたら冒険を再開しよう。";
+    document.querySelector(".modal .big").textContent = "☕🦌";
+    startBtn.textContent = "▶ 再開";
+
+    overlay.classList.remove("hidden");
+
+    cancelAnimationFrame(timer);
+
+  } else {
+
+    overlay.classList.add("hidden");
+    btn.textContent = "⏸ 一時停止";
+
+    lastTime = 0;
+    timer = requestAnimationFrame(gameLoop);
+  }
+}
+
+
+// ==============================
+// 13. ボタン操作
+// ==============================
+
+function showMessage(message) {
+
+  modalTitle.textContent = message;
+}
+
+startBtn.addEventListener("click", () => {
+
+  if (paused) {
+
+    paused = false;
+    overlay.classList.add("hidden");
+
+    document.getElementById("pause-btn").textContent = "⏸ 一時停止";
+
+    lastTime = 0;
+    timer = requestAnimationFrame(gameLoop);
+
+  } else {
+
+    initGame();
+  }
+});
+
+document.getElementById("pause-btn")
+  .addEventListener("click", togglePause);
+
+document.getElementById("restart-btn")
+  .addEventListener("click", () => {
+
+    clearTimeout(bonusTimeout);
+    cancelAnimationFrame(timer);
+
+    running = false;
+    paused = false;
+    gameStarted = false;
+
+    modalTitle.textContent = "🎄 もう一度出発しよう！";
+    modalDesc.innerHTML = "トナカイと一緒に、もう一度プレゼントを集めよう！";
+    document.querySelector(".modal .big").textContent = "🦌🎁";
+    startBtn.textContent = "🎁 ゲームスタート";
+
+    overlay.classList.remove("hidden");
+
+    document.getElementById("pause-btn").textContent = "⏸ 一時停止";
+  });
+
+
+// 初期画面
+drawGame();
+
+</script>
+
+</body>
+</html>
